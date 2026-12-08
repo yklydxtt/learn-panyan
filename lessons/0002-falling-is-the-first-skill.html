@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 课 · 落地是第一技能</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  /* 落地动作分解图：纯 CSS 绘制，无需图片 */
+  .landing-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .landing-step {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 0.9rem 0.6rem;
+    text-align: center;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  .landing-step .fig {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .landing-step .lbl {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+    display: block;
+  }
+  .landing-step .sub {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    display: block;
+    margin-top: 0.2rem;
+  }
+  @media (max-width: 480px) {
+    .landing-steps { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* 数据卡片 */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .stat {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 0.9rem 0.75rem;
+    text-align: center;
+  }
+  .stat .n {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    line-height: 1.1;
+  }
+  .stat .d {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat .n { font-size: 1.35rem; }
+  }
+
+  /* 阶段练习表 */
+  .drill-table td:first-child { white-space: nowrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">攀岩入门 · 第 2 课</p>
+  <h1>落地是第一技能</h1>
+  <p class="lede">抱石没有绳索，每一次掉落都落在地上。学会安全落地，比学会爬更重要——这是你攀岩生涯里最值得花 10 分钟练习的事。</p>
+
+  <div class="lesson-meta">
+    <span>⏱ 阅读约 <strong>10 分钟</strong></span>
+    <span>🎯 核心技能：<strong>安全落地</strong></span>
+    <span>📍 练习地点：<strong>岩馆 · 垫子最厚的区域</strong></span>
+    <span>🔗 前置：<a href="0001-climb-with-your-legs.html">第 1 课</a></span>
+  </div>
+
+  <h2>为什么先学落地</h2>
+  <p>抱石的急性伤病几乎都来自坠落。2025 年发表在《Frontiers in Sports and Active Living》的一项研究调查了 245 名在抱石坠落中受伤的攀岩者，共 301 处伤病<a href="#ref-1">[1]</a>。数据揭示了几个反直觉的事实：</p>
+
+  <div class="stats">
+    <div class="stat"><span class="n">67%</span><span class="d">伤病在下肢，踝关节扭伤最常见</span></div>
+    <div class="stat"><span class="n">94%</span><span class="d">受伤者落在了垫子上——垫子不是万能的</span></div>
+    <div class="stat"><span class="n">73%</span><span class="d">受伤者是以脚先着地的方式落地的</span></div>
+  </div>
+
+  <p>注意后两个数字：<strong>绝大多数人落在垫子上、用脚着地，但还是受伤了。</strong>这说明“落在垫子上”和“脚先着地”远远不够——<em>脚接触垫子之后发生的事</em>才是关键。</p>
+
+  <aside>
+    <p><strong>物理常识：</strong>从 3 米高处坠落不到 1 秒，落地速度约 7-8 m/s（约 27 km/h）。你没有时间思考，所以安全落地必须是<strong>已经训练成习惯</strong>的动作。</p>
+  </aside>
+
+  <h2>安全落地六步法</h2>
+  <p>这是 Chalk &amp; Crag 体能教练总结的落地分解<a href="#ref-2">[2]</a>，与上述研究的建议一致：</p>
+
+  <div class="landing-steps">
+    <div class="landing-step"><span class="fig">👀</span><span class="lbl">1. 往下看</span><span class="sub">确认落点无人、无包、无垫缝</span></div>
+    <div class="landing-step"><span class="fig">🦶</span><span class="lbl">2. 双脚同时</span><span class="sub">与髋同宽，全脚掌着地</span></div>
+    <div class="landing-step"><span class="fig">🦵</span><span class="lbl">3. 膝盖放松</span><span class="sub">微屈，落地后继续弯曲缓冲</span></div>
+    <div class="landing-step"><span class="fig">🪑</span><span class="lbl">4. 坐下并后滚</span><span class="sub">臀部靠近脚跟，顺势滚到背上</span></div>
+  </div>
+  <div class="landing-steps" style="grid-template-columns: repeat(2, 1fr); max-width: 50%;">
+    <div class="landing-step"><span class="fig">🤲</span><span class="lbl">5. 手臂收拢</span><span class="sub">双手放在胸前或交叉，肘部弯曲</span></div>
+    <div class="landing-step"><span class="fig">🙇</span><span class="lbl">6. 下巴收紧</span><span class="sub">防止后滚时后脑撞垫</span></div>
+  </div>
+
+  <h3>两个绝对不要</h3>
+  <ul>
+    <li><strong>不要像体操运动员那样“钉”住落地。</strong>伸直双腿硬着陆会把冲击力直接传到脚踝、膝盖和腰椎。</li>
+    <li><strong>不要用手向后撑地。</strong>这是肘关节脱位的头号原因——德国一家创伤中心 10 年记录了 30 例抱石坠落导致的肘关节脱位，恢复后只有三分之二的人回到原来的攀爬水平<a href="#ref-3">[3]</a>。</li>
+  </ul>
+
+  <div class="note blue">
+    <p><strong>不同墙型的调整：</strong>垂直墙和斜板——松手时稍微向外推一点，避免膝盖和脸蹭墙；仰角屋檐——脚可能甩出去，尽量在落地前把脚收回身体下方，如果身体接近水平，收拢身体用背和臀部着地，不要伸手去够地面。</p>
+  </div>
+
+  <h2>最好的坠落是不坠落</h2>
+  <p>研究显示 47% 的伤病发生在从墙顶坠落时<a href="#ref-1">[1]</a>。所以落地技巧之外，更重要的是<strong>减少不必要的坠落</strong>：</p>
+  <ul>
+    <li><strong>能下爬就下爬（downclimb）。</strong>大多数岩馆线路都可以用线路本身的岩点或附近的大把手爬下来。下爬既减少关节冲击，又是额外的攀爬练习。</li>
+    <li><strong>不能下爬时，主动跳下。</strong>先往下爬几个动作，到最低的合理位置，看清落点，然后双手同时松开。主动的、有准备的跳落比失控坠落安全得多，因为你选择了时机和身体姿态。</li>
+    <li><strong>尝试难点前先问自己：</strong>“如果我在这里掉下来，会落在哪里、以什么姿势？”如果答案是“旋转、头朝下或落在垫子外”，就换个位置、重新思考动作，或者找人保护（spotter）。</li>
+  </ul>
+
+  <h2>渐进式落地练习</h2>
+  <p>把落地当作一项技能来练，像学任何动作一样：先低后高，每一次都用标准姿势。在热身结束后、身体还新鲜时练，选岩馆垫子最厚的区域<a href="#ref-2">[2]</a>。</p>
+
+  <table class="drill-table">
+    <thead><tr><th>阶段</th><th>怎么做</th><th>次数</th><th>进入下一阶段的标志</th></tr></thead>
+    <tbody>
+      <tr><td>1. 坐滚</td><td>站在垫子上，蹲下，臀部坐向脚跟，双臂交叉、下巴收紧，滚到背上</td><td>5 次</td><td>滚动流畅，手臂始终收在胸前</td></tr>
+      <tr><td>2. 起步点松手</td><td>挂在起步岩点上，脚刚好离垫，松手落地，坐下后滚</td><td>5 次</td><td>每次都是双脚同时落地</td></tr>
+      <tr><td>3. 膝盖高度</td><td>爬到脚约在膝盖高度，往下看，松手</td><td>5 次</td><td>膝盖柔软弯曲，没有手向后撑</td></tr>
+      <tr><td>4. 髋到胸高度</td><td>同样动作，稍高一点，先垂直墙再微仰角墙</td><td>3-5 次</td><td>落地安静、可控</td></tr>
+      <tr><td>5. 侧身中段</td><td>再次确认落点，从侧身或略转体的姿势松手，高度与阶段 4 相同</td><td>3 次</td><td>即使姿势别扭也能双脚落地并后滚</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <p><strong>不需要从墙顶练习坠落。</strong>阶段 4 或 5 就足以建立习惯。如果岩馆有落地/安全课程，教练的现场反馈是最好的学习方式。</p>
+  </div>
+
+  <h2>什么时候该保守</h2>
+  <ul>
+    <li><strong>Top-out（翻越墙顶）：</strong>翻顶时一旦失手可能向后、头朝下从最高点坠落。开始前先确认顶部是否容易站立、怎么下来；如果感觉不稳，趁还能下爬时退回来。</li>
+    <li><strong>靠近墙顶或垫子边缘的转体、摆荡动作：</strong>可能侧身或头朝下落地。</li>
+    <li><strong>疲惫时：</strong>session 末尾握力和注意力下降，落地动作变形。这时候多下爬、少跳。</li>
+  </ul>
+
+  <h2>检查你的理解</h2>
+
+  <div class="quiz">
+    <p class="quiz-q">1. 研究显示大多数受伤的攀岩者是怎么落地的？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">头朝下落在垫子上</button>
+      <button class="quiz-option" data-correct="false">落在垫子边缘或外面</button>
+      <button class="quiz-option" data-correct="true">脚先着地落在垫子上</button>
+      <button class="quiz-option" data-correct="false">用手撑地落在垫子上</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。94% 落在垫子上、73% 脚先着地，但还是受伤了——说明落地后的缓冲动作才是关键。" data-no-text="✗ 反直觉的事实：94% 的受伤者落在垫子上，73% 是脚先着地。受伤不是因为没落在垫子上，而是落地后的动作出了问题。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">2. 落地时双手应该放在哪里？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">向后方伸出准备撑地</button>
+      <button class="quiz-option" data-correct="false">向上举高保持平衡</button>
+      <button class="quiz-option" data-correct="false">向两侧张开稳定身体</button>
+      <button class="quiz-option" data-correct="true">收在胸前或交叉抱拢</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。手臂收拢、肘部弯曲，才能避免手向后撑地导致肘关节脱位。" data-no-text="✗ 手向后撑地是肘关节脱位的头号原因。双手应收在胸前或交叉抱拢，肘部弯曲。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">3. 爬到墙顶后想下来，最好的做法是？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">直接从墙顶跳下来练习落地</button>
+      <button class="quiz-option" data-correct="true">尽量下爬，不能时从低处主动跳下</button>
+      <button class="quiz-option" data-correct="false">挂在顶部等待别人来帮忙</button>
+      <button class="quiz-option" data-correct="false">松开一只手慢慢滑下来</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。47% 的伤病来自墙顶坠落。下爬最安全；不能下爬时，先往下爬几个动作再主动跳落。" data-no-text="✗ 47% 的伤病发生在从墙顶坠落时。最安全的做法是下爬；不能下爬时，先往下爬几个动作，再从低处主动跳落。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">4. 落地后为什么要顺势坐下并后滚？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">让动作看起来更专业流畅</button>
+      <button class="quiz-option" data-correct="false">帮助身体更快回到站立姿势</button>
+      <button class="quiz-option" data-correct="false">避免衣服和垫子发生摩擦</button>
+      <button class="quiz-option" data-correct="true">延长时间分散冲击力保护关节</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。坐下后滚把冲击力分散到更长的时间和更大的面积上，避免关节承受全部冲击。" data-no-text="✗ 物理原理：冲击力 = 动量变化 ÷ 时间。坐下后滚延长了减速时间，分散了冲击力，保护脚踝、膝盖和腰椎。"></div>
+  </div>
+
+  <h2>推荐资源</h2>
+  <blockquote>
+    <p><a href="https://chalkandcrag.com/training/how-to-fall-bouldering/">How to Fall Bouldering: Landing Technique and Drills</a>（Chalk &amp; Crag）——本课的主要来源，包含完整的渐进练习和不同墙型的落地调整。</p>
+  </blockquote>
+
+  <h2>参考文献</h2>
+  <ol class="refs" style="font-size:0.88rem; color: var(--ink-soft);">
+    <li id="ref-1">Beurienne E. et al. <a href="https://www.frontiersin.org/articles/10.3389/fspor.2025.1609133/full">The art of falling: identifying the falls scenarios associated with bouldering injuries</a>. <em>Frontiers in Sports and Active Living</em>, 2025.</li>
+    <li id="ref-2">Hess P. <a href="https://chalkandcrag.com/training/how-to-fall-bouldering/">How to Fall Bouldering: Landing Technique and Drills</a>. Chalk &amp; Crag, 2026.</li>
+    <li id="ref-3">Müller M. et al. <a href="https://pubmed.ncbi.nlm.nih.gov/38869659/">Mid- to long-term functional outcome and return to sport after elbow dislocation in bouldering</a>. <em>Archives of Orthopaedic and Trauma Surgery</em>, 2024.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>有任何不清楚的地方，直接问我。</strong>比如：“我落地时总是习惯性用手撑地怎么办？”或者“岩馆垫子有缝，我该注意什么？”</p>
+  </div>
+
+  <footer class="lesson-footer">
+    <p>下一课预告：<strong>第 3 课 · 看线路：用眼睛爬一遍</strong>——高手在起步前就已经“爬”完了整条线路。</p>
+    <p><a href="../index.html">← 返回课程首页</a></p>
+  </footer>
+</main>
+<script src="../assets/course.js"></script>
+</body>
+</html>
