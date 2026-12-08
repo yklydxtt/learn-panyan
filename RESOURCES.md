@@ -1,0 +1,26 @@
+# 攀岩 / 抱石 Resources
+
+## Knowledge
+
+- [Book: 《攀岩圣经》/ *Learning to Climb Indoors* by Eric Hörst](https://www.amazon.com/Learning-Climb-Indoors-How-Mountaineers/dp/0898866170)
+  室内攀岩入门经典，覆盖装备、基本技术、训练原则。Use for: 入门期技术动作的权威参考。
+- [Article: "Climbing Technique: The Fundamentals" by Lattice Training](https://latticetraining.com/climbing-technique/)
+  Lattice 是攀岩训练领域最权威的机构之一，有大量基于数据的分析。Use for: 技术动作细节、常见错误纠正。
+- [Video: "Bouldering for Beginners" by Movement for Climbers](https://www.youtube.com/@MovementforClimbers)
+  高质量免费教学视频，用动画拆解技术动作。Use for: 直观理解重心、贴墙、侧身等概念。
+- [Article: "How to Fall Safely" by UKClimbing](https://www.ukclimbing.com/articles/page.php?id=3677)
+  安全落地技术是抱石第一课。Use for: 落地姿势、落地垫使用规范。
+- [Article: "Climbing Injuries: An Overview" by The Climbing Doctor](https://theclimbingdoctor.com/)
+  由物理治疗师运营的攀岩损伤防护网站。Use for: 手指、肩膀、肘部伤痛预防。
+
+## Wisdom (Communities)
+
+- [r/climbharder](https://reddit.com/r/climbharder)
+  高质量攀岩训练讨论区，对 bro-science 审核严格。Use for: 训练计划评估、瓶颈期诊断。
+- [r/bouldering](https://reddit.com/r/bouldering)
+  抱石社区，氛围友好，适合分享进步和提问。Use for: 入门期问题、寻找爬友。
+- Local: 你所在城市的岩馆社区
+  Use for: 真实岩友交流、观察高水平爬者、参加新手课程。
+
+## Gaps
+- 中文攀岩教学资源相对稀缺，后续可补充国内岩馆/教练资源。
