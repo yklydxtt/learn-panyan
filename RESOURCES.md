@@ -6,6 +6,10 @@
   245 名抱石坠落受伤者的调查，含坠落姿态、高度、落地方式与伤病类型的详细数据。Use for: 落地技术、伤病风险的循证依据。
 - [Article: "How to Fall Bouldering" by Petr Hess (Chalk & Crag)](https://chalkandcrag.com/training/how-to-fall-bouldering/)
   体能教练写的落地分解、渐进练习、不同墙型调整、保护技巧。Use for: 落地技术的操作细节和练习设计。
+- [Article: "Get to grips with route reading" (British Mountaineering Council)](https://www.thebmc.co.uk/en/get-to-grips-with-route-reading)
+  英国登山协会的看线指南，列出看线五要素：岩点类型、朝向、身体姿态、休息点、难点。Use for: 看线技术的权威框架。
+- [Article: "Route reading (or how to be more like Adam Ondra)" by Hati Whiteley (The Climbing Hangar)](https://www.theclimbinghangar.com/blog/route-reading-or-how-to-be-more-like-adam-ondra)
+  Ondra 式看线清单、可视化方法、掉落后的复盘问题。Use for: 看线练习流程设计。
 - [Book: 《攀岩圣经》/ *Learning to Climb Indoors* by Eric Hörst](https://www.amazon.com/Learning-Climb-Indoors-How-Mountaineers/dp/0898866170)
   室内攀岩入门经典，覆盖装备、基本技术、训练原则。Use for: 入门期技术动作的权威参考。
 - [Article: "Climbing Technique: The Fundamentals" by Lattice Training](https://latticetraining.com/climbing-technique/)

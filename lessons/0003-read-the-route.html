@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 3 课 · 看线路：用眼睛爬一遍</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  /* 看线五要素：编号卡片 */
+  .elements {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6rem;
+    margin: 1.25rem 0;
+  }
+  .element {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 0.85rem 0.6rem;
+    text-align: center;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  .element .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .element .t {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .element .d {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    margin-top: 0.25rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    .elements { grid-template-columns: repeat(2, 1fr); }
+    .element:last-child { grid-column: span 2; }
+  }
+
+  /* 术语对照表 */
+  .terms-table td:first-child { white-space: nowrap; }
+
+  /* 检查清单（可折叠） */
+  .ondra-check {
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.2rem;
+    margin: 1.25rem 0;
+  }
+  .ondra-check h4 {
+    margin: 0 0 0.5rem;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: var(--blue);
+  }
+  .ondra-check ol { margin: 0; padding-left: 1.3rem; font-size: 0.95rem; }
+  .ondra-check li { margin: 0.3rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">攀岩入门 · 第 3 课</p>
+  <h1>看线路：用眼睛爬一遍</h1>
+  <p class="lede">高手在起步前就已经"爬"完了整条线路。看线路（route reading）是新手最缺、也最容易学会的技能——它不需要力量，只需要停下来 30 秒。</p>
+
+  <div class="lesson-meta">
+    <span>⏱ 阅读约 <strong>9 分钟</strong></span>
+    <span>🎯 核心技能：<strong>看线与动作规划</strong></span>
+    <span>📍 练习地点：<strong>岩馆 · 任何线路</strong></span>
+    <span>🔗 前置：<a href="0001-climb-with-your-legs.html">第 1 课</a> · <a href="0002-falling-is-the-first-skill.html">第 2 课</a></span>
+  </div>
+
+  <h2>你有没有过这种经历</h2>
+  <p>爬到一半，卡在墙中间，不知道下一个岩点在哪、该用哪只手、脚该踩哪里——只能跳下来。Climbing Hangar 的教练 Hati Whiteley 描述得很准确：<em>"又一次挂在线路上，我甚至不知道它在哪里结束。"</em><a href="#ref-2">[2]</a></p>
+  <p>这不是技术问题，也不是力量问题。这是<strong>没有看线</strong>。英国登山协会（BMC）指出，很多攀岩者直接跳上墙，完全没想过怎么处理这条线路<a href="#ref-1">[1]</a>。而看线恰恰是攀岩的基本功之一——它让你爬得更高效、更自信，也是户外攀岩评估风险的重要工具。</p>
+
+  <aside>
+    <p><strong>关键认知：</strong>看线不是"看一眼"，而是<strong>在脑子里把线路爬一遍</strong>——识别岩点性质、找到难点（crux）、规划怎么通过。你可能会在攀爬中调整方案，但至少起步时心里有数。</p>
+  </aside>
+
+  <h2>看线五要素</h2>
+  <p>BMC 建议从起步点开始，目光顺着线路向上，重点关注五件事<a href="#ref-1">[1]</a>：</p>
+
+  <div class="elements">
+    <div class="element"><span class="n">1</span><span class="t">岩点类型</span><span class="d">是 jug、crimp 还是 sloper？脚点在哪？</span></div>
+    <div class="element"><span class="n">2</span><span class="t">岩点朝向</span><span class="d">朝右的点用右手，朝左的用左手</span></div>
+    <div class="element"><span class="n">3</span><span class="t">身体姿态</span><span class="d">侧拉需要侧身，正贴墙会很吃力</span></div>
+    <div class="element"><span class="n">4</span><span class="t">休息点</span><span class="d">哪里能松手抖一抖、喘口气？</span></div>
+    <div class="element"><span class="n">5</span><span class="t">难点 crux</span><span class="d">最难的一段在哪？怎么通过？</span></div>
+  </div>
+
+  <h3>关于岩点朝向</h3>
+  <p>一个基本规律：<strong>岩点朝哪边，就用哪边的手</strong>。一个朝右的点，你用右手抓会自然省力；用左手抓就变成了别扭的反手。当然，随着难度提升，定线员会故意设计需要"创造性"用法的点，但入门期这条规律足够可靠。</p>
+
+  <h3>关于身体姿态</h3>
+  <p>同一个岩点，身体位置不同，感受天差地别。比如一个设计为侧拉（side-pull）的点：如果你正对墙面、髋部平行于墙去抓它，会非常吃力；但如果你侧身、一个髋转向墙面、身体向岩点方向倾斜，同样的点就轻松得多。<strong>看线时要问：用这个点时，我的髋需要朝哪边？</strong></p>
+
+  <h2>Ondra 式看线清单</h2>
+  <p>Adam Ondra 是史上最强的攀岩者之一，也是第一个 flash 9a+ 难度的人。他的看线方法是从地面尽可能多地收集信息<a href="#ref-2">[2]</a>。Climbing Hangar 把它总结成一份清单：</p>
+
+  <div class="ondra-check">
+    <h4>起步前问自己</h4>
+    <ol>
+      <li>这条线路往哪里走？</li>
+      <li>有哪些手点？它们是什么样的？我可以怎么用？</li>
+      <li>有哪些脚点？它们是什么样的？我可以怎么用？</li>
+      <li>动作顺序是什么？会有什么感觉？难点在哪？</li>
+      <li>有休息点吗？值得用吗？</li>
+      <li>每个阶段我的身体需要处于什么位置？</li>
+    </ol>
+  </div>
+
+  <p>你不需要像 Ondra 那样躺在垫子上、让理疗师充当岩点来做可视化（他真的这么做过）。但你可以<strong>在脑子里过一遍动作</strong>——如果配合手比划有帮助，就比划出来。想象自己正在做这些动作，想清楚身体位置，感受每个动作会是什么感觉，然后再上墙。</p>
+
+  <div class="note">
+    <p><strong>比赛选手为什么在墙前比划？</strong>如果你看过攀岩比赛，会发现选手起步前常在墙前做手势、模拟动作。这就是可视化——为还没做过的动作序列建立"肌肉记忆"。</p>
+  </div>
+
+  <h2>掉下来之后</h2>
+  <p>看线不会一次就准。BMC 的建议是：爬的时候对照你的计划——进展和预想一样吗？哪里做得不一样？<strong>如果你是看线新手，全错或部分错都很正常</strong>，这是随练习发展的技能<a href="#ref-1">[1]</a>。</p>
+  <p>下来之后，再看一眼线路，找出<strong>预测对的部分</strong>和<strong>没对的部分</strong>，然后再试一次。Climbing Hangar 的建议更直接<a href="#ref-2">[2]</a>：</p>
+  <ul>
+    <li>别慌</li>
+    <li>我为什么会掉？</li>
+    <li>那个动作有没有更好、更稳的做法？</li>
+    <li>能不能调整后面的序列，让那个动作变得更容易？</li>
+  </ul>
+
+  <h2>关于 Beta</h2>
+  <p><span class="term">Beta</span> 是攀岩术语，指一条线路的"解法"——动作序列和方法。室内线路通常按一个特定 beta 设计，但<strong>没有理由不找你自己的方式</strong>。身高和臂展对爬法影响很大，所以不要害怕创造性地调整动作来适应自己的身体<a href="#ref-1">[1]</a>。</p>
+
+  <p>看别人爬、问别人怎么做，也是完全正当的学习方式。Ondra 在 flash 尝试前会向同伴追问最细微的 beta 细节——脚的深度、小指在某个点上的位置<a href="#ref-2">[2]</a>。你不必做到这个程度，但可以问："这个点你是怎么抓的？""你踩那个点了吗？""你的脚放在哪？"——每次都可能学到新东西。</p>
+
+  <table class="terms-table">
+    <thead><tr><th>术语</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Beta</strong></td><td>一条线路的解法：动作序列和方法</td></tr>
+      <tr><td><strong>Crux</strong></td><td>线路中最难的一段</td></tr>
+      <tr><td><strong>Flash</strong></td><td>第一次尝试就完攀，但事先看过别人爬或听过 beta</td></tr>
+      <tr><td><strong>Onsight</strong></td><td>没有任何事先信息，第一次尝试就完攀</td></tr>
+      <tr><td><strong>Redpoint</strong></td><td>经过练习（曾掉落或挂绳休息）后完攀</td></tr>
+    </tbody>
+  </table>
+
+  <h2>在岩馆怎么练</h2>
+  <p>下次去岩馆，选一条<strong>你没爬过的 V0 或 V1</strong>，按下面的流程做：</p>
+
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">站在起步点前 2-3 米处，花 30 秒看线：先找终点，再顺着线路看回来</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">用眼睛"爬"一遍：哪只手先上？脚踩哪？髋朝哪边？</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">找出难点：哪一步看起来最难？打算怎么通过？</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">在脑子里（或用手）模拟一遍动作序列</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">上墙，尽量按计划爬。掉下来也没关系</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">下来后对照：哪些预测对了？哪些不对？为什么？</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7">调整计划，再试一次</label></li>
+  </ul>
+
+  <div class="note blue">
+    <p><strong>练习目标：</strong>每次 session 挑 2-3 条新线路做完整看线流程。坚持 3-4 次 session，你会发现自己在墙上"迷路"的次数明显减少。</p>
+  </div>
+
+  <h2>检查你的理解</h2>
+
+  <div class="quiz">
+    <p class="quiz-q">1. 看线路时，一个朝右的岩点通常应该用哪只手？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">左手，因为反手更省力</button>
+      <button class="quiz-option" data-correct="false">两只手同时抓更稳定</button>
+      <button class="quiz-option" data-correct="false">哪只手都一样没有区别</button>
+      <button class="quiz-option" data-correct="true">右手，顺着岩点朝向抓</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。岩点朝哪边就用哪边的手，这是入门期最可靠的规律。" data-no-text="✗ 基本规律：岩点朝右用右手，朝左用左手。顺着朝向抓才自然省力。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">2. 看线时发现一个侧拉点（side-pull），你应该怎么规划身体姿态？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">正对墙面，髋部与墙平行</button>
+      <button class="quiz-option" data-correct="true">侧身，一个髋转向墙面</button>
+      <button class="quiz-option" data-correct="false">背对墙面，用背部贴墙</button>
+      <button class="quiz-option" data-correct="false">身体远离墙面保持距离</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。侧拉点需要侧身、髋部转向，身体向岩点方向倾斜，这样才省力。" data-no-text="✗ 侧拉点正对墙抓会非常吃力。正确做法是侧身、一个髋转向墙面，身体向岩点方向倾斜。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">3. 第一次看线后上墙，发现预测全错了。这说明什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">看线方法不对，应该放弃</button>
+      <button class="quiz-option" data-correct="false">线路难度超出了你的能力</button>
+      <button class="quiz-option" data-correct="true">这是正常现象，看线需要练习</button>
+      <button class="quiz-option" data-correct="false">应该先提升力量再学看线</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。看线是随练习发展的技能，新手全错或部分错都很正常。下来后对照预测与实际，再试一次。" data-no-text="✗ BMC 明确指出：看线新手全错或部分错都很正常，这是随练习发展的技能。关键是下来后对照、调整、再试。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">4. 看别人爬、向别人请教 beta，这种做法是否正当？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">不正当，应该自己独立解线</button>
+      <button class="quiz-option" data-correct="false">只有高手才有资格请教</button>
+      <button class="quiz-option" data-correct="false">不正当，这会让你产生依赖</button>
+      <button class="quiz-option" data-correct="true">完全正当，是有效的学习方式</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。看别人爬、问 beta 是完全正当的学习方式。连 Ondra 都会在 flash 前向同伴追问最细微的 beta。" data-no-text="✗ 看别人爬、问 beta 是完全正当的学习方式。Ondra 在 flash 尝试前会向同伴追问最细微的 beta 细节。"></div>
+  </div>
+
+  <h2>推荐资源</h2>
+  <blockquote>
+    <p><a href="https://www.thebmc.co.uk/en/get-to-grips-with-route-reading">Get to grips with route reading</a>（英国登山协会 BMC）——本课的主要来源，清晰列出看线的五要素。</p>
+  </blockquote>
+
+  <h2>参考文献</h2>
+  <ol style="font-size:0.88rem; color: var(--ink-soft);">
+    <li id="ref-1">British Mountaineering Council. <a href="https://www.thebmc.co.uk/en/get-to-grips-with-route-reading">Get to grips with route reading</a>.</li>
+    <li id="ref-2">Whiteley H. <a href="https://www.theclimbinghangar.com/blog/route-reading-or-how-to-be-more-like-adam-ondra">Route reading (or how to be more like Adam Ondra)</a>. The Climbing Hangar.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>有任何不清楚的地方，直接问我。</strong>比如："我总是看不出哪一步是难点怎么办？"或者"侧身的时候脚应该怎么放？"</p>
+  </div>
+
+  <footer class="lesson-footer">
+    <p>下一课预告：<strong>第 4 课 · 握法：开放握，不要死抓</strong>——手指是攀岩者最珍贵的工具，也是最容易受伤的部位。</p>
+    <p><a href="../index.html">← 返回课程首页</a></p>
+  </footer>
+</main>
+<script src="../assets/course.js"></script>
+</body>
+</html>
