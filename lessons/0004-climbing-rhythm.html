@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 4 课 · 攀爬的节奏：休息-移动循环</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  /* 三阶段循环图 */
+  .cycle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .phase {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1rem 0.9rem;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    position: relative;
+  }
+  .phase.rest { border-color: var(--green); background: var(--green-soft); }
+  .phase.move { border-color: var(--accent); background: var(--accent-soft); }
+  .phase .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  .phase.rest .tag { background: var(--green); color: #fff; }
+  .phase.move .tag { background: var(--accent); color: #fff; }
+  .phase h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+  .phase ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.6; }
+  .phase li { margin: 0.15rem 0; }
+  .cycle-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--ink-faint);
+    font-size: 1.3rem;
+    margin: -0.4rem 0;
+  }
+  @media (max-width: 560px) {
+    .cycle { grid-template-columns: 1fr; }
+    .cycle-arrow { transform: rotate(90deg); margin: 0.2rem 0; }
+  }
+
+  /* 对比表 */
+  .vs-table td:first-child { font-weight: 600; white-space: nowrap; }
+  .vs-table .yes { color: var(--green); font-weight: 600; }
+  .vs-table .no { color: #b91c1c; font-weight: 600; }
+
+  /* 髋部示意 */
+  .hip-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .hip-card {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .hip-card.bad { border-color: #fca5a5; background: #fef2f2; }
+  .hip-card.good { border-color: #86efac; background: var(--green-soft); }
+  .hip-card h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .hip-card.bad h4 { color: #b91c1c; }
+  .hip-card.good h4 { color: var(--green); }
+  .hip-card p { margin: 0.3rem 0; line-height: 1.6; }
+  @media (max-width: 480px) { .hip-demo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">攀岩入门 · 第 4 课</p>
+  <h1>攀爬的节奏：休息-移动循环</h1>
+  <p class="lede">"手臂伸直，腿发力，腿伸直后身体不就离墙远了吗？"——这是一个很好的问题。答案在于：手臂不是全程伸直的，攀爬是一个"休息"和"移动"交替的循环。</p>
+
+  <div class="lesson-meta">
+    <span>⏱ 阅读约 <strong>10 分钟</strong></span>
+    <span>🎯 核心技能：<strong>动作节奏</strong></span>
+    <span>📍 练习地点：<strong>岩馆 · 简单线路</strong></span>
+    <span>🔗 前置：<a href="0001-climb-with-your-legs.html">第 1 课</a></span>
+  </div>
+
+  <h2>你的困惑从哪来</h2>
+  <p>第 1 课说"保持手臂伸直"，你照做了，然后发现一个矛盾：</p>
+  <blockquote>
+    <p>手伸直 → 腿发力 → 腿也伸直 → 身体离墙太远，没法靠近岩壁</p>
+  </blockquote>
+  <p>这个推理本身没有错，错在前提：<strong>"手臂伸直"不是全程都伸直</strong>。运动科学把一个攀爬动作分成三个阶段<a href="#ref-1">[1]</a>，手臂和腿在每个阶段的分工完全不同。</p>
+
+  <h2>一个动作的三个阶段</h2>
+
+  <div class="cycle">
+    <div class="phase rest">
+      <span class="tag">阶段 3 → 阶段 1</span>
+      <h4>稳定 / 准备</h4>
+      <ul>
+        <li><strong>手臂伸直</strong>——骨骼承重，肌肉休息</li>
+        <li><strong>腿弯曲</strong>——像蹲姿，蓄势待发</li>
+        <li>重心低、贴近墙</li>
+        <li>四个接触点，最稳定</li>
+      </ul>
+    </div>
+    <div class="cycle-arrow">→</div>
+    <div class="phase move">
+      <span class="tag">阶段 2</span>
+      <h4>移动</h4>
+      <ul>
+        <li><strong>腿蹬直</strong>——把身体推上去</li>
+        <li><strong>手臂被动弯曲</strong>——因为你离手点更近了</li>
+        <li>髋部向墙的方向顶</li>
+        <li>一只手或脚离开，三点接触</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cycle-arrow" style="margin-top:0.5rem;">↺ 回到稳定，循环</div>
+
+  <p>注意：<strong>手臂弯曲只发生在"移动"这个瞬间</strong>，而且是被动的——腿把你推上去，你离手点更近，手肘自然就弯了。一旦你抓住新点、身体稳定下来，就应该立刻把手臂重新伸直，进入下一个"休息"。</p>
+
+  <aside>
+    <p><strong>为什么稳定阶段要伸直手臂？</strong>2026 年发表在《Journal of Functional Morphology and Kinesiology》的生物力学综述指出：弯曲手臂会额外调动肘部、肩部和肩带肌肉，而这些肌肉在稳定阶段对传递力量到岩点<strong>并不是必需的</strong><a href="#ref-1">[1]</a>。伸直手臂时，手指屈肌负责抓住，重量由骨骼承担——这才是真正的休息。</p>
+  </aside>
+
+  <h2>关键：腿蹬直时，髋部往哪走</h2>
+  <p>你的直觉是"腿伸直 → 身体垂直上升 → 离墙远"。这只在<strong>髋部垂直向上顶</strong>时成立。正确的做法是：<strong>腿蹬直的方向是斜向上、朝向墙面</strong>。</p>
+
+  <div class="hip-demo">
+    <div class="hip-card bad">
+      <h4>✗ 错误：垂直站起</h4>
+      <p>腿蹬直时，髋部垂直往上顶，身体像立正一样离开墙面。</p>
+      <p>结果：重心远离墙，手臂被迫用力拉住身体，脚上压力变小。</p>
+    </div>
+    <div class="hip-card good">
+      <h4>✓ 正确：斜向朝墙顶起</h4>
+      <p>腿蹬直时，髋部<strong>向前、向墙</strong>顶，身体像从蹲姿斜着站起来。</p>
+      <p>结果：重心贴近墙，重量压在脚上，手臂可以放松伸直。</p>
+    </div>
+  </div>
+
+  <p>想象你在爬一个梯子，但梯子是垂直的。如果你只是"站起来"，你会向后倒；你必须<strong>把髋部向前顶</strong>，让身体重心落在脚的正上方或略靠前，才能站稳。攀岩墙就是这个梯子。</p>
+
+  <div class="note blue">
+    <p><strong>重心贴近墙的三个生物力学好处</strong><a href="#ref-1">[1]</a>：① 缩短力臂，减少保持贴墙所需的力矩；② 重力更多地由腿部肌肉对抗；③ 改善岩点上的受力方向，增大正压力和摩擦力，减少打滑。研究发现，重心离墙的距离与攀岩比赛排名呈正相关。</p>
+  </div>
+
+  <h2>休息阶段 vs 移动阶段</h2>
+  <table class="vs-table">
+    <thead><tr><th>身体部位</th><th>休息 / 稳定</th><th>移动瞬间</th></tr></thead>
+    <tbody>
+      <tr><td>手臂</td><td class="yes">伸直</td><td class="no">短暂弯曲（被动）</td></tr>
+      <tr><td>腿</td><td class="yes">弯曲（蓄力）</td><td class="no">蹬直（发力）</td></tr>
+      <tr><td>髋部</td><td class="yes">低、贴墙</td><td class="no">向墙的方向顶起</td></tr>
+      <tr><td>接触点</td><td class="yes">4 个</td><td class="no">3 个</td></tr>
+      <tr><td>呼吸</td><td class="yes">可以深呼吸</td><td class="no">短暂屏住</td></tr>
+    </tbody>
+  </table>
+
+  <h3>一个常见的本能错误</h3>
+  <p>英国顶级攀岩教练 Neil Gresham 观察到：在陡墙上，人的本能是<strong>"伸直腿、弯曲手臂"</strong>，尤其是在疲惫或害怕的时候<a href="#ref-2">[2]</a>。这是因为人类本能地想"站起来"——站直腿会让人感觉更安全，但代价是手臂必须弯着拉住身体。</p>
+  <p>攀岩要求你<strong>反过来做</strong>：弯腿、伸手臂。这感觉违反直觉，所以需要刻意练习。</p>
+
+  <h2>在岩馆怎么练</h2>
+  <p>找一条你能轻松完成的 V0，用<strong>极慢的速度</strong>爬，慢到可以在每个阶段停顿 2 秒。每一步只关注一件事：</p>
+
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">停在稳定姿态：手臂伸直了吗？腿弯了吗？髋贴墙了吗？停 2 秒感受一下</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">移动前：先看下一个脚点，把脚移过去，踩稳</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">腿蹬直时：刻意把髋部<strong>向墙</strong>顶，而不是垂直向上</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">抓住新手点的瞬间：手臂是弯的，正常。但立刻把它伸直</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">回到稳定姿态，深呼吸一次，再进行下一步</label></li>
+  </ul>
+
+  <div class="note">
+    <p><strong>自检方法：</strong>爬完后如果<strong>前臂</strong>比大腿更酸，说明你在稳定阶段手臂还是弯的。如果<strong>大腿和臀部</strong>更酸，说明腿在正确地承担工作。</p>
+  </div>
+
+  <h2>检查你的理解</h2>
+
+  <div class="quiz">
+    <p class="quiz-q">1. 在稳定（休息）姿态时，手臂和腿应该是什么状态？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">手臂弯曲，腿伸直</button>
+      <button class="quiz-option" data-correct="true">手臂伸直，腿弯曲</button>
+      <button class="quiz-option" data-correct="false">手臂伸直，腿也伸直</button>
+      <button class="quiz-option" data-correct="false">手臂弯曲，腿也弯曲</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。伸直手臂让骨骼承重，弯曲的腿蓄势待发——这是墙上的休息姿态。" data-no-text="✗ 稳定姿态是"手臂伸直、腿弯曲"。伸直手臂让骨骼承重，弯曲的腿像蹲姿一样蓄力。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">2. 腿蹬直把身体推上去时，手臂为什么会弯曲？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">因为需要手臂拉力把身体拉上去</button>
+      <button class="quiz-option" data-correct="false">因为弯曲手臂可以抓得更牢固</button>
+      <button class="quiz-option" data-correct="true">因为身体离手点更近了，被动弯曲</button>
+      <button class="quiz-option" data-correct="false">因为弯曲手臂能减少腿部负担</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。腿把你推上去后，你离手点更近，手肘自然就弯了——这是被动的，不是手臂在主动发力。" data-no-text="✗ 手臂弯曲是被动结果：腿把你推上去，身体离手点更近，手肘自然弯曲。不是手臂在主动拉。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">3. 腿蹬直时，髋部应该往哪个方向运动？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">垂直向上，像立正一样站直</button>
+      <button class="quiz-option" data-correct="false">向后远离墙面，保持身体平衡</button>
+      <button class="quiz-option" data-correct="false">向侧面旋转，避开岩壁</button>
+      <button class="quiz-option" data-correct="true">斜向上、朝向墙面顶起</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。髋部向墙的方向顶，重心才能贴近墙，重量压在脚上，手臂才能放松。" data-no-text="✗ 髋部应斜向上、朝向墙面顶起。垂直向上会让重心远离墙，手臂被迫用力拉住身体。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">4. 抓住新的手点、身体稳定下来之后，第一件事应该做什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">立刻伸手去抓下一个点</button>
+      <button class="quiz-option" data-correct="false">保持手臂弯曲，准备发力</button>
+      <button class="quiz-option" data-correct="true">把手臂重新伸直，进入休息</button>
+      <button class="quiz-option" data-correct="false">把腿伸直，站起来休息</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。稳定后立刻伸直手臂，让骨骼承重，肌肉休息。弯曲手臂只在移动瞬间发生。" data-no-text="✗ 稳定后应立刻伸直手臂，让骨骼承重。弯曲手臂会持续调动肘部和肩部肌肉，迅速疲劳。"></div>
+  </div>
+
+  <h2>推荐资源</h2>
+  <blockquote>
+    <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13027491/">Biomechanical Principles and Techniques—A Systematization for Sport Climbing</a>（Dech &amp; Kittel, 2026）——本课的主要科学依据，用运动科学框架系统化了攀岩的生物力学原则。</p>
+  </blockquote>
+
+  <h2>参考文献</h2>
+  <ol style="font-size:0.88rem; color: var(--ink-soft);">
+    <li id="ref-1">Dech S, Kittel R. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13027491/">Biomechanical Principles and Techniques—A Systematization for Sport Climbing</a>. <em>J Funct Morphol Kinesiol</em>, 2026;11(1):103.</li>
+    <li id="ref-2">Gresham N. <a href="https://www.ukclimbing.com/articles/skills/series/neil_gresham_technique_and_training/improve_your_movement-12519">Improve Your Movement</a>. UKClimbing Technique Series.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>有任何不清楚的地方，直接问我。</strong>比如："我髋部往前顶的时候感觉要掉下来怎么办？"或者"斜板和仰角墙的节奏一样吗？"</p>
+  </div>
+
+  <footer class="lesson-footer">
+    <p>下一课预告：<strong>第 5 课 · 握法：开放握，不要死抓</strong>——手指是攀岩者最珍贵的工具，也是最容易受伤的部位。</p>
+    <p><a href="../index.html">← 返回课程首页</a></p>
+  </footer>
+</main>
+<script src="../assets/course.js"></script>
+</body>
+</html>
