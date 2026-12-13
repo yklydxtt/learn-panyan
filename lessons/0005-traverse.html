@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 5 课 · 横移：把所有技术串起来</title>
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  /* 横移循环四步 */
+  .trav-cycle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+    counter-reset: step;
+  }
+  .trav-step {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 0.9rem 0.7rem;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    position: relative;
+  }
+  .trav-step::before {
+    counter-increment: step;
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .trav-step .t {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .trav-step .d {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    line-height: 1.55;
+  }
+  @media (max-width: 600px) {
+    .trav-cycle { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* 练习卡片 */
+  .drills {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .drill {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    background: #fff;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  .drill h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .drill .lvl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .drill p { margin: 0.3rem 0; font-size: 0.9rem; line-height: 1.65; }
+  .drill .goal {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  /* 髋部朝向对比 */
+  .hip-dir {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .hip-dir .card {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+    font-size: 0.88rem;
+  }
+  .hip-dir .card.bad { border-color: #fca5a5; background: #fef2f2; }
+  .hip-dir .card.good { border-color: #86efac; background: var(--green-soft); }
+  .hip-dir h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .hip-dir .bad h4 { color: #b91c1c; }
+  .hip-dir .good h4 { color: var(--green); }
+  .hip-dir p { margin: 0.3rem 0; line-height: 1.6; }
+  @media (max-width: 480px) { .hip-dir { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">攀岩入门 · 第 5 课</p>
+  <h1>横移：把所有技术串起来</h1>
+  <p class="lede">横移（traverse）是沿着墙面水平移动，而不是向上爬。它是练习前四课所有内容的最佳载体——因为横移没有"到顶"的压力，你可以把全部注意力放在动作质量上。</p>
+
+  <div class="lesson-meta">
+    <span>⏱ 阅读约 <strong>10 分钟</strong></span>
+    <span>🎯 核心技能：<strong>重心转移 + 脚法</strong></span>
+    <span>📍 练习地点：<strong>岩馆 · 垂直墙或斜板</strong></span>
+    <span>🔗 前置：<a href="0004-climbing-rhythm.html">第 4 课</a></span>
+  </div>
+
+  <h2>为什么横移适合现在的你</h2>
+  <p>向上爬时，你很容易被"能不能到顶"分散注意力，一紧张就用手臂硬拉。横移没有这个问题——它只有一个目标：<strong>用最少的力气，移动到下一个点</strong>。</p>
+  <p>99Boulders 的脚法指南把横移列为十大脚法练习之一，并给出了一个明确的检验标准：<strong>横移做得好，结束时前臂不应该发胀（pump）</strong><a href="#ref-2">[2]</a>。这正好对应你"上肢力量偏弱"的情况——横移能让你在低强度下反复练习"腿发力、手休息"的循环。</p>
+
+  <aside>
+    <p><strong>横移的三个好处：</strong>① 没有高度压力，掉下来风险低；② 动作数量多，同样的时间里练习次数是向上爬的好几倍；③ 可以随时停下来休息，观察自己的身体姿态。</p>
+  </aside>
+
+  <h2>横移的核心：重心先行</h2>
+  <p>横移和向上爬的力学原理一样，只是方向从"上"变成了"侧"。第 4 课讲的"休息-移动循环"在这里同样适用，但多了一个关键细节：<strong>每次换手之前，先把髋部移到承重脚的正上方</strong>。</p>
+
+  <div class="trav-cycle">
+    <div class="trav-step"><span class="t">稳定</span><span class="d">手臂伸直，重量在骨骼上。看下一个手点和脚点</span></div>
+    <div class="trav-step"><span class="t">移重心</span><span class="d">把髋部移到<strong>不动的那只脚</strong>正上方，感觉重量落到腿上</span></div>
+    <div class="trav-step"><span class="t">换手</span><span class="d">重量在腿上后，要移动的那只手就"变轻"了，轻松伸向新点</span></div>
+    <div class="trav-step"><span class="t">跟脚</span><span class="d">抓住新点后，把另一只脚移过来，回到稳定姿态</span></div>
+  </div>
+
+  <p>ClimbSkill 把这个练习叫作"重心横移"（Weight-Shift Traverse），教练提示是：<strong>"先推髋部到站立脚上方，再伸手——不是伸手之后才移"</strong><a href="#ref-1">[1]</a>。大多数早期的手臂发胀，都来自髋部飘离墙面时用手臂硬撑。横移能从源头修正这个习惯。</p>
+
+  <h3>脚尖朝向和髋部旋转</h3>
+  <p>横移时，你的身体需要<strong>侧向移动</strong>，这就涉及一个新动作：<strong>髋部转向墙面</strong>（hip turn-in）。</p>
+
+  <div class="hip-dir">
+    <div class="card bad">
+      <h4>✗ 正对墙面横移</h4>
+      <p>胸口和髋部始终平行于墙，像螃蟹一样横着挪。</p>
+      <p>结果：手够不远，脚踩不上力，手臂吃力。</p>
+    </div>
+    <div class="card good">
+      <h4>✓ 髋部转向移动方向</h4>
+      <p>向左移动时，左髋转向墙，身体侧对墙面；脚尖也朝向左。</p>
+      <p>结果：身体贴近墙，手臂可以伸直，步幅更大。</p>
+    </div>
+  </div>
+
+  <p>Mountain Project 论坛上的横移练习建议：<strong>向左横移时，脚尖始终朝左</strong>，这会迫使你把髋部转向墙面<a href="#ref-3">[3]</a>。这个动作在向上爬时同样重要——它就是第 3 课提到的"侧身"。</p>
+
+  <h2>横移练习：从易到难</h2>
+
+  <div class="drills">
+    <div class="drill">
+      <h4>① 基础横移 <span class="lvl">入门</span></h4>
+      <p>找一段垂直墙或斜板，用任意岩点（"彩虹"爬法），从一端横移到另一端。手点用大的把手（jug），脚点随便。</p>
+      <p>只关注一件事：<strong>每次换手前，先感觉重量落到腿上</strong>。慢一点没关系，故意保持"慢而无聊"——你练的是平衡感，不是体能。</p>
+      <p class="goal">目标：横移 3-5 米，结束时前臂不发胀。</p>
+    </div>
+
+    <div class="drill">
+      <h4>② 安静脚 <span class="lvl">入门</span></h4>
+      <p>同样横移，但每次放脚时，<strong>轻到听不到声音</strong>。如果脚碰到了墙发出声音，把脚退回上一个点，重新放。</p>
+      <p>这个练习迫使你<strong>用眼睛盯着脚点，直到脚放稳为止</strong>。很多人在脚快到点时就移开了视线，导致放脚不准。</p>
+      <p class="goal">目标：连续 20 次放脚无声。</p>
+    </div>
+
+    <div class="drill">
+      <h4>③ 脚尖定向 <span class="lvl">进阶</span></h4>
+      <p>向左横移时，<strong>两只脚的脚尖始终朝左</strong>。这会迫使你把髋部转向墙面。</p>
+      <p>然后反方向：向左横移，但脚尖始终朝右。这通常更难，因为它要求你用脚的外侧踩点。</p>
+      <p class="goal">目标：两个方向各横移 3 米，感受髋部旋转的差异。</p>
+    </div>
+
+    <div class="drill">
+      <h4>④ 同侧 / 对侧限制 <span class="lvl">挑战</span></h4>
+      <p><strong>同侧版：</strong>移动左手时，只允许左脚踩在点上，右脚必须离开（悬空或轻贴墙）。</p>
+      <p><strong>对侧版：</strong>移动左手时，只允许右脚踩在点上。这几乎总是更难，因为它要求你把重心完全移到对侧脚上。</p>
+      <p class="goal">目标：体会"重心在脚上"到底是什么感觉。</p>
+    </div>
+  </div>
+
+  <div class="note blue">
+    <p><strong>练习顺序建议：</strong>第一次做横移，只做 ① 和 ②，各 10 分钟。等 ① 结束时前臂完全不胀了，再加 ③。④ 是挑战，不急。</p>
+  </div>
+
+  <h2>横移时的安全提醒</h2>
+  <ul>
+    <li><strong>先看落点：</strong>横移会经过整面墙，起步前先走一遍，确认垫子没有缝隙、没有包和水壶。</li>
+    <li><strong>别横移到别人正在爬的线路下面：</strong>这是岩馆礼仪，也是安全要求。</li>
+    <li><strong>掉下来时按第 2 课的方法落地：</strong>横移的高度低，但侧向掉落容易单脚着地，注意双脚同时落地。</li>
+  </ul>
+
+  <h2>检查你的理解</h2>
+
+  <div class="quiz">
+    <p class="quiz-q">1. 横移时，每次换手之前应该先做什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">先伸手抓住新的手点</button>
+      <button class="quiz-option" data-correct="true">先把髋部移到承重脚上方</button>
+      <button class="quiz-option" data-correct="false">先弯曲手臂准备发力</button>
+      <button class="quiz-option" data-correct="false">先把另一只脚抬起来</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。重心先移到腿上，要移动的手才会"变轻"，然后轻松伸出。" data-no-text="✗ 顺序是"重心先行"：先把髋部移到承重脚上方，重量落到腿上，手才容易移动。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">2. 向左横移时，脚尖应该朝哪个方向？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">始终朝右，远离移动方向</button>
+      <button class="quiz-option" data-correct="false">始终朝上，垂直于地面</button>
+      <button class="quiz-option" data-correct="true">朝左，朝向移动方向</button>
+      <button class="quiz-option" data-correct="false">朝哪个方向都无所谓</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。脚尖朝向移动方向，会迫使髋部转向墙面，身体更贴墙、步幅更大。" data-no-text="✗ 脚尖应朝向移动方向（向左移动就朝左），这会带动髋部转向墙面。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">3. 怎么判断一次横移做得好不好？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">横移的速度够不够快</button>
+      <button class="quiz-option" data-correct="false">用的岩点够不够小够不够难</button>
+      <button class="quiz-option" data-correct="false">横移的距离够不够长</button>
+      <button class="quiz-option" data-correct="true">结束时前臂有没有发胀</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。横移做得好，结束时前臂不应该 pump。前臂胀说明还是手臂在主导。" data-no-text="✗ 检验标准是前臂的感觉：横移做得好，结束时前臂不应该发胀。"></div>
+  </div>
+
+  <div class="quiz">
+    <p class="quiz-q">4. "安静脚"练习的主要目的是什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">让攀爬动作看起来更优雅</button>
+      <button class="quiz-option" data-correct="false">减少对岩馆其他人的打扰</button>
+      <button class="quiz-option" data-correct="true">训练放脚的精准度和专注力</button>
+      <button class="quiz-option" data-correct="false">延长攀岩鞋的使用寿命</button>
+    </div>
+    <div class="quiz-feedback" data-ok-text="✓ 正确。要放脚无声，你必须盯着脚点、精准控制——这训练的是脚法和注意力。" data-no-text="✗ 安静脚的目的是训练放脚的精准度：要无声，就必须盯着脚点、精确控制。"></div>
+  </div>
+
+  <h2>推荐资源</h2>
+  <blockquote>
+    <p><a href="https://climbskill.rocks/drills/cog-shift/">Weight-Shift Traverse</a>（ClimbSkill Drill Library）——重心横移练习的完整说明和进阶变式。</p>
+  </blockquote>
+
+  <h2>参考文献</h2>
+  <ol style="font-size:0.88rem; color: var(--ink-soft);">
+    <li id="ref-1">ClimbSkill. <a href="https://climbskill.rocks/drills/cog-shift/">Weight-Shift Traverse</a>. Drill Library.</li>
+    <li id="ref-2">Beale A. <a href="https://www.99boulders.com/bouldering-footwork-drills">10 Drills to Improve Your Bouldering Footwork</a>. 99Boulders, 2020.</li>
+    <li id="ref-3">Mountain Project Forum. <a href="https://www.mountainproject.com/forum/topic/123087563/how-to-get-better-at-footwork">How to get better at footwork?</a> Beginning Climbers, 2022.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>有任何不清楚的地方，直接问我。</strong>比如："横移时髋部转不过去怎么办？"或者"我的岩馆没有专门的横移墙，可以用什么代替？"</p>
+  </div>
+
+  <footer class="lesson-footer">
+    <p>下一课预告：<strong>第 6 课 · 握法：开放握，不要死抓</strong>——手指是攀岩者最珍贵的工具，也是最容易受伤的部位。</p>
+    <p><a href="../index.html">← 返回课程首页</a></p>
+  </footer>
+</main>
+<script src="../assets/course.js"></script>
+</body>
+</html>

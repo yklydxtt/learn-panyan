@@ -6,6 +6,10 @@
   用运动科学框架系统化攀岩生物力学：三阶段动作模型、五大攀爬原则（最佳墙接触、维持稳定、重心移动、腿部启动、最优速度）。Use for: 身体力学、动作节奏、重心控制的科学依据。
 - [Article: "Improve Your Movement" by Neil Gresham (UKClimbing)](https://www.ukclimbing.com/articles/skills/series/neil_gresham_technique_and_training/improve_your_movement-12519)
   英国顶级教练的技术系列，指出"伸直腿、弯曲手臂"是人类本能，攀岩要求反过来。Use for: 常见本能错误的诊断。
+- [Drill: "Weight-Shift Traverse" (ClimbSkill Drill Library)](https://climbskill.rocks/drills/cog-shift/)
+  重心横移练习：每次换手前先把髋部移到承重脚上方。含进阶变式。Use for: 横移练习设计、重心转移训练。
+- [Article: "10 Drills to Improve Your Bouldering Footwork" by Alex Beale (99Boulders)](https://www.99boulders.com/bouldering-footwork-drills)
+  十大脚法练习：安静脚、粘脚、脚点注视、横移、下爬等，含组合训练方案。Use for: 脚法练习的完整工具箱。
 - [Paper: "The art of falling" by Beurienne et al., *Frontiers in Sports and Active Living* (2025)](https://www.frontiersin.org/articles/10.3389/fspor.2025.1609133/full)
   245 名抱石坠落受伤者的调查，含坠落姿态、高度、落地方式与伤病类型的详细数据。Use for: 落地技术、伤病风险的循证依据。
 - [Article: "How to Fall Bouldering" by Petr Hess (Chalk & Crag)](https://chalkandcrag.com/training/how-to-fall-bouldering/)
